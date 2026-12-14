@@ -113,7 +113,19 @@ body {
   animation: bottle-out 450ms ease-in both;
 }
 
+/* كتابة المجال: لما يتغيّر المجال، كل سطر بيطلع من تحت بشوي ورا اللي قبله */
+@keyframes details-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.details-in {
+  animation: details-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .details-in { animation: none; }
+
   .bottle-in,
   .bottle-out { animation-duration: 1ms; animation-delay: 0ms; }
 

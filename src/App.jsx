@@ -8,9 +8,7 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <BackgroundSection>
-          {/* محتوى القسم اللي بعد الهيرو بينحط هون */}
-        </BackgroundSection>
+        <BackgroundSection />
       </main>
     </>
   );
