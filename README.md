@@ -1,16 +1,39 @@
-# React + Vite
+# متجر الإبراهيم
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+واجهة متجر عبوات البلاستيك والزجاج. الزبون بيتصفّح العبوات حسب الاستخدام، وبيطلب عرض سعر (ما في أسعار بالموقع).
 
-Currently, two official plugins are available:
+## التشغيل
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # سيرفر التطوير على http://localhost:5173
+npm run lint     # فحص الكود
+npm run build    # نسخة الإنتاج بمجلد dist
+```
 
-## React Compiler
+## الأدوات
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + Vite
+- Tailwind CSS 4
+- خط Cairo، والصفحة عربية من اليمين لليسار (`dir="rtl"`)
+- السيرفر رح يكون Flask بمشروع لحاله (لسا ما انبنى)
 
-## Expanding the ESLint configuration
+## مكان الأشياء
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| المسار | شو فيه |
+|---|---|
+| `src/components/Header.jsx` | الهيدر وقائمة الموبايل |
+| `src/components/Hero.jsx` | الهيرو «شو بدك تعبّي؟» |
+| `src/components/BackgroundSection.jsx` | سكشن المجالات: الفقاعة، العلبة، الأسهم، وألوان كل مجال |
+| `src/components/AreasNav.jsx` | دوائر «تصفّح حسب الاستخدام» |
+| `src/components/BottleStage.jsx` | العلبة وانعكاسها وحركة التبديل بين العلب |
+| `src/data/areas.js` | المجالات: الاسم، الصورة، مكان الانعكاس، والألوان |
+| `src/hooks/useSnapScroll.js` | الانتقال بحركة سكرول وحدة من الهيرو للسكشن |
+| `src/hooks/useInView.js` | بيعرف إذا السكشن ظاهر، عشان حركات الدخول |
+| `src/index.css` | Tailwind، والخط، وكل الحركات (keyframes) |
+
+## إضافة صورة لمجال
+
+1. حط الصورة بـ `src/assets/img/` (الأحسن WebP بخلفية شفافة).
+2. بـ `src/data/areas.js` غيّر `image` و `alt` للمجال.
+3. إذا الانعكاس طلع بعيد عن العلبة أو راكب عليها، عدّل `reflect`.
