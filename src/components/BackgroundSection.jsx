@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import useInView from "../hooks/useInView.js";
 import AreasNav from "./AreasNav.jsx";
 import AreaDetails from "./AreaDetails.jsx";
@@ -50,13 +50,12 @@ function ArrowButton({ direction, label, onClick, className, style }) {
   );
 }
 
-export default function BackgroundSection() {
+export default function BackgroundSection({ selection, onSelectionChange: setSelection }) {
   const ref = useRef(null);
   const shown = useInView(ref);
 
   // المجال المختار: بتغيّره الدوائر أو الأسهم
   // dir بيحدد من وين بتدخل العلبة الجديدة: 1 للي بعده، -1 للي قبله
-  const [selection, setSelection] = useState({ id: "medical", dir: 1 });
   const current = areas.find((a) => a.id === selection.id);
 
   // من الأسهم: step = 1 للي بعده، -1 للي قبله، وبيلف من الآخر للأول

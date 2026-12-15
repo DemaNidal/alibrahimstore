@@ -6,15 +6,16 @@ import { useEffect, useState } from "react";
  * بس طرفه بآخر 15% من الشاشة، وهيك حركة الدخول بتنعاد لما ترجعله.
  * (بنقيس بنص الشاشة مش بنسبة من العنصر، لأنه على الموبايل السكشن أطول من الشاشة)
  * keepWhenPassed: إذا نزلت لتحت السكشن بيضل true، عشان محتواه ما يختفي وينعاد لما ترجع تطلعله من تحت.
+ * early: بيصير true أول ما يبيّن 20% من أسفل الشاشة، للسكاشن اللي بتبيّن تحت سكشن قصير قبل ما توصل لنص الشاشة.
  */
-export default function useInView(ref, { keepWhenPassed = false } = {}) {
+export default function useInView(ref, { keepWhenPassed = false, early = false } = {}) {
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const enter = new IntersectionObserver(([entry]) => entry.isIntersecting && setInView(true), {
-      rootMargin: "-45% 0px -45% 0px",
+      rootMargin: early ? "0px 0px -20% 0px" : "-45% 0px -45% 0px",
     });
     const leave = new IntersectionObserver(
       ([entry]) => {
@@ -29,7 +30,7 @@ export default function useInView(ref, { keepWhenPassed = false } = {}) {
       enter.disconnect();
       leave.disconnect();
     };
-  }, [ref, keepWhenPassed]);
+  }, [ref, keepWhenPassed, early]);
 
   return inView;
 }

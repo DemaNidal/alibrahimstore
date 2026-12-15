@@ -4,7 +4,9 @@ import Hero from "./components/Hero.jsx";
 import BackgroundSection from "./components/BackgroundSection.jsx";
 import ThirdSection from "./components/ThirdSection.jsx";
 import FourthSection from "./components/FourthSection.jsx";
-import FifthSection from "./components/FifthSection.jsx";
+import ServicesSection from "./components/ServicesSection.jsx";
+import LocationSection from "./components/LocationSection.jsx";
+import Footer from "./components/Footer.jsx";
 import useSnapScroll from "./hooks/useSnapScroll.js";
 
 function App() {
@@ -18,16 +20,22 @@ function App() {
     setDetails((d) => (d.includes(item) ? d : `${d.trim() ? `${d.trimEnd()}\n` : ""}${item}، الكمية: `));
   };
 
+  // المختار بالسكشنين محفوظ هون، عشان روابط الفوتر تقدر تغيّره
+  const [area, setArea] = useState({ id: "medical", dir: 1 });
+  const [category, setCategory] = useState("all");
+
   return (
     <>
       <Header />
       <main ref={mainRef}>
         <Hero />
-        <BackgroundSection />
-        <ThirdSection onQuote={addToQuote} />
+        <BackgroundSection selection={area} onSelectionChange={setArea} />
+        <ThirdSection category={category} onCategoryChange={setCategory} onQuote={addToQuote} />
         <FourthSection details={details} onDetailsChange={setDetails} />
-        <FifthSection />
+        <ServicesSection />
+        <LocationSection />
       </main>
+      <Footer onCategory={setCategory} onArea={(id) => setArea({ id, dir: 1 })} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import jar from "../assets/img/white-jar.webp";
-import { email, whatsappLabel, whatsappNumber } from "../data/contact.js";
+import { email, whatsappLabel, whatsappUrl } from "../data/contact.js";
 
 const field =
   "block w-full rounded-2xl border bg-white/15 px-5 py-3.5 text-base text-white placeholder:text-white/75 transition-colors outline-none focus:border-white focus:bg-white/20";
@@ -48,7 +48,7 @@ export default function QuoteForm({ details, onDetailsChange }) {
     }
     setErrors({});
     const message = `مرحبا، بدي عرض سعر.\n\nالاسم: ${name.trim()}\nالواتساب: ${digits}\n\nالطلب:\n${details.trim()}`;
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    window.open(whatsappUrl(message), "_blank", "noopener");
   };
 
   // أول ما الزبون يعدّل الخانة، رسالة الخطأ تبعتها بتروح
@@ -87,7 +87,7 @@ export default function QuoteForm({ details, onDetailsChange }) {
           <h3 className="text-[clamp(1.75rem,4vw,3rem)] leading-tight font-light text-balance">احكيلنا شو بدك، وبنجهّزلك عرض سعر</h3>
           <p className="mt-4 max-w-sm leading-relaxed text-white/85 lg:text-lg">عبّي التفاصيل، وبنرد عليك على الواتساب.</p>
           <div className="mt-4 flex flex-col items-start gap-1 lg:text-lg">
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener" dir="ltr" className="py-1 underline-offset-4 hover:underline">
+            <a href={whatsappUrl()} target="_blank" rel="noopener" dir="ltr" className="py-1 underline-offset-4 hover:underline">
               {whatsappLabel}
             </a>
             <a href={`mailto:${email}`} dir="ltr" className="py-1 underline-offset-4 hover:underline">

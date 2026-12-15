@@ -33,7 +33,7 @@ const PRODUCTS_WAIT = 650;
  * طرفه بيبيّن بآخر 5% من الشاشة لما يكون السكشن الثاني مفتوح.
  * scroll-mt: لما توصله، بيضل فوقه 4% من الشاشة مبيّن فيها طرف السكشن الثاني.
  */
-export default function ThirdSection({ onQuote }) {
+export default function ThirdSection({ category, onCategoryChange, onQuote }) {
   const ref = useRef(null);
   const shown = useInView(ref, { keepWhenPassed: true });
   // الترتيب دايماً: العنوان، بعدين التصنيفات، بعدين العلب، على كل قياسات الشاشات
@@ -47,7 +47,6 @@ export default function ThirdSection({ onQuote }) {
     };
   }, [shown]);
 
-  const [category, setCategory] = useState("all");
   const visible = category === "all" ? products : products.filter((p) => p.categoryId === category);
 
   return (
@@ -62,7 +61,7 @@ export default function ThirdSection({ onQuote }) {
         </SectionTitle>
 
         <div className="mt-6 lg:mt-8">
-          <CategoryFilter shown={shown} active={category} onSelect={setCategory} />
+          <CategoryFilter shown={shown} active={category} onSelect={onCategoryChange} />
         </div>
 
         {/* gap-y و mt كبار لأن العبوة طالعة 5rem من فوق الكارد */}
