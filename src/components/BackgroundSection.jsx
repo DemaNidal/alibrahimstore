@@ -4,7 +4,6 @@ import AreasNav from "./AreasNav.jsx";
 import AreaDetails from "./AreaDetails.jsx";
 import BottleStage from "./BottleStage.jsx";
 import { areas } from "../data/areas.js";
-import useSnapScroll from "../hooks/useSnapScroll.js";
 
 // حركة دخول: كل عنصر بيبلّش مخفي، وبيظهر لما السكشن يوصل، مع تأخير بسيط بين العناصر
 const reduceMotion =
@@ -53,7 +52,6 @@ function ArrowButton({ direction, label, onClick, className, style }) {
 
 export default function BackgroundSection() {
   const ref = useRef(null);
-  useSnapScroll(ref);
   const shown = useInView(ref);
 
   // المجال المختار: بتغيّره الدوائر أو الأسهم
@@ -81,8 +79,10 @@ export default function BackgroundSection() {
   return (
     <section
       ref={ref}
-      id="products"
-      className="tinted relative w-full overflow-hidden"
+      id="areas"
+      // طالع لفوق بقد تدويرة الهيرو، عشان خلفيته تبيّن ورا زوايا الهيرو
+      // scroll-mt بالسالب: السكرول بيوقف بعد ما يختفي الهيرو كامل.
+      className="tinted relative -mt-[2rem] w-full scroll-mt-[-2rem] overflow-hidden lg:-mt-[3.5rem] lg:scroll-mt-[-3.5rem]"
       // ألوان المجال المختار. الانتقال بين الألوان ناعم (معرّف بـ index.css)
       style={{ "--tint-deep": current.tint.deep, "--tint-mid": current.tint.mid, "--tint-light": current.tint.light }}
     >
@@ -90,7 +90,7 @@ export default function BackgroundSection() {
       <div
         aria-hidden="true"
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, #fff, color-mix(in srgb, var(--tint-light) 30%, #fff), color-mix(in srgb, var(--tint-light) 65%, #fff))" }}
+        style={{ background: "linear-gradient(to bottom, #fff, color-mix(in srgb, var(--tint-light) 50%, #fff) 55%, #fff)" }}
       />
       <div
         aria-hidden="true"
@@ -100,14 +100,20 @@ export default function BackgroundSection() {
 
       {/* التوزيع:
           - شاشة كبيرة (1024+): عمودين. الدوائر والكتابة يمين بنص الطول، والعلبة شمال.
-          - أصغر: تحت بعض: الدوائر، بعدين العلبة، بعدين الكتابة. */}
-      <div className="relative mx-auto grid min-h-screen max-w-7xl content-start gap-x-10 px-4 pt-24 pb-16 sm:px-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:content-stretch lg:pt-20 lg:pb-10">
+          - أصغر: تحت بعض: الدوائر، بعدين العلبة، بعدين الكتابة.
+          الطول = 95% من الشاشة + الجزء اللي تحت زوايا الهيرو + الجزء اللي بيغطّيه السكشن الثالث. */}
+      <div className="relative mx-auto grid min-h-[calc(95svh+4rem)] max-w-7xl content-start gap-x-10 px-4 pt-16 pb-24 sm:px-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:min-h-[calc(95svh+7rem)] lg:content-stretch lg:pt-24 lg:pb-24">
         {/* دوائر مجالات الاستخدام، وبتدخل واحدة ورا التانية */}
-        <div className="lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <AreasNav shown={shown} active={selection.id} onSelect={select} />
         </div>
 
-        <div className="pointer-events-none relative mx-auto mt-10 mb-[22%] w-[min(78vw,48vh,460px)] lg:col-start-2 lg:row-span-full lg:my-0 lg:w-[min(38vw,62vh,560px)] lg:self-center">
+        {/* --w عرض العلبة. --empty الفراغ الشفاف تحت العلبة بالصورة (نسبة من العرض)، بيختلف من صورة لصورة.
+            تحت 1024 الهامش بيطرحه، فالمسافة بين آخر العلبة والكتابة بتضل 21% من عرضها لكل الصور. */}
+        <div
+          className="pointer-events-none relative mx-auto mb-[calc(var(--w)*(0.21-var(--empty)))] w-[var(--w)] transition-[margin] duration-500 [--w:min(78vw,48vh,460px)] sm:mt-4 lg:col-start-2 lg:row-span-full lg:my-0 lg:self-center lg:[--w:min(38vw,62vh,560px)]"
+          style={{ "--empty": (1 - current.reflect / 100) * (2288 / 1984) }}
+        >
           {/* الدائرة ورا العلبة: فقاعة مية شفافة، شكلها بيتموّج، وفيها لمعات بتتحرك، وبتطلع منها تموّجات */}
           <div aria-hidden="true" className="absolute top-1/2 left-1/2 aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2">
             <div className="h-full w-full" style={reveal(shown, 0, "scale(0.85)")}>

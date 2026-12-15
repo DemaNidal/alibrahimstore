@@ -4,6 +4,15 @@
   --font-sans: "Cairo", system-ui, sans-serif;
 }
 
+/* شريط السكرول مخفي: كل سكشن بيبيّن كأنه شاشة لحالها */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   margin: 0;
 }
@@ -134,4 +143,28 @@ body {
   .water-blob,
   .water-caustics,
   .water-ripple { animation: none; }
+}
+
+/* توهّج أعلى السكشن الرابع: أزرق على اليمين، شعاع أبيض مايل بالنص، وأزرق خفيف على الشمال.
+   الألوان على طبقة أكبر من الإطار ومغبّشة، عشان حدود الشعاع تطلع ناعمة */
+.section-glow {
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 10%, transparent);
+}
+.section-glow::before {
+  content: "";
+  position: absolute;
+  inset: -4rem;
+  filter: blur(26px);
+  background: conic-gradient(
+    from 90deg at 54% -30%,
+    #f4f7ff 0deg,
+    #e3ebff 35deg,
+    #b9cbff 72deg,
+    #d3dfff 90deg,
+    #ffffff 108deg,
+    #ffffff 130deg,
+    #e6eeff 158deg,
+    #f4f7ff 360deg
+  );
 }

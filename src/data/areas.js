@@ -1,7 +1,7 @@
-import medicalBottle from "../assets/img/medicine_bottle_pills_transparent_corrected.png";
-import cosmeticsBottle from "../assets/img/serum_bottle_no_label_no_shadow.png";
-import cleaningBottle from "../assets/img/soap_bottle_transparent_body.png";
-import foodBottle from "../assets/img/ZfowGSJVdWzHtjlPCm0DaZ_1797242274063_na1fn_L2hvbWUvdWJ1bnR1L21pbGtfYm90dGxlX2dsYXNzX3RyYW5zcGFyZW50.webp";
+import medicalBottle from "../assets/img/area-medical.webp";
+import cosmeticsBottle from "../assets/img/area-cosmetics.webp";
+import cleaningBottle from "../assets/img/area-cleaning.webp";
+import foodBottle from "../assets/img/area-food.webp";
 
 // مجالات الاستخدام بالترتيب اللي بتبيّن فيه (من اليمين للشمال).
 // المجال اللي لسا ما إله صورة بياخد صورة العلبة الطبية لحد ما تنضاف صورته.
@@ -40,7 +40,6 @@ export const areas = [
     description: "كاسات وعلب وصحون للمطاعم والمقاهي والمناسبات، خفيفة وعملية ومناسبة للطلبات الكبيرة.",
     features: ["خفيفة وعملية", "أغطية محكمة للطلبات الخارجية", "أحجام متعددة", "للمشروبات والأكل"] },
 ];
-
 
 // السطر الصغير تحت الزر، نفسه لكل المجالات
 export const quoteNote = "الكميات والأسعار حسب طلبك، اطلب عرض سعر ومنرد عليك.";

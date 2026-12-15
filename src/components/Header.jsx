@@ -1,18 +1,17 @@
 import { useState } from "react";
 
+// «الخدمات» و«للشركات» بينضافوا هون لما ينعمل إلهم محتوى
 const links = [
   { label: "الرئيسية", href: "#" },
   { label: "المنتجات", href: "#products" },
-  { label: "الخدمات", href: "#services" },
-  { label: "للشركات", href: "#companies" },
-  { label: "تواصل معنا", href: "#contact" },
+  { label: "تواصل معنا", href: "#quote" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+    <header className="relative z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <a href="#" className="text-xl font-extrabold text-slate-900">
           متجر <span className="text-sky-600">الإبراهيم</span>
@@ -51,7 +50,7 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a href="#quote" className="mt-2 block rounded-full bg-sky-600 px-5 py-2 text-center font-semibold text-white">
+          <a href="#quote" onClick={() => setOpen(false)} className="mt-2 block rounded-full bg-sky-600 px-5 py-2 text-center font-semibold text-white">
             اطلب عرض سعر
           </a>
         </nav>

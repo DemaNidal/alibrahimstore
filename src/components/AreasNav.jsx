@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { areas } from "../data/areas.js";
 
 // أيقونات بسيطة مرسومة بـ SVG، لون الخط بياخد لون النص
@@ -27,10 +27,22 @@ export default function AreasNav({ shown, active, onSelect }) {
   }, [shown, settleDelay]);
   const delays = shown && !entered;
 
+  // على الموبايل: لما يتغيّر المجال (من الأسهم مثلاً)، الصف بيتحرك ليجيب الدائرة المختارة بالنص
+  const rowRef = useRef(null);
+  useEffect(() => {
+    const row = rowRef.current;
+    const dot = row?.querySelector('[aria-selected="true"]');
+    if (!dot || row.scrollWidth <= row.clientWidth) return;
+    const r = row.getBoundingClientRect();
+    const d = dot.getBoundingClientRect();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollBy({ left: d.left + d.width / 2 - (r.left + r.width / 2), behavior: reduce ? "auto" : "smooth" });
+  }, [active]);
+
   return (
     <div>
       <p
-        className="flex items-center gap-2 text-sm font-bold tracking-wide text-slate-600"
+        className="flex items-center gap-2 text-[0.9375rem] font-bold text-slate-600 sm:text-base"
         style={{ transition: `opacity 500ms ease-out ${shown ? 100 : 0}ms`, opacity: shown ? 1 : 0 }}
       >
         {/* أيقونة الفئات: 3 مربعات ودائرة */}
@@ -43,14 +55,16 @@ export default function AreasNav({ shown, active, onSelect }) {
         تصفّح حسب الاستخدام
       </p>
 
-      {/* حجم الدائرة مربوط بحجم الشاشة زي العلبة، فبتضل النسبة بينهم ثابتة (تقريباً 13% من عرض العلبة).
-          - موبايل (أقل من 440): الدوائر بتتوزّع على عرض الشاشة كله، وبتصغر شوي على الشاشات الصغيرة كثير.
-          - 440 لحد 1023 (موبايل كبير وتابلت): الدائرة بتكبر مع عرض الشاشة لحد 64px، والفراغ نص دائرة.
-          - 1024 وأكبر: الدائرة مربوطة بالعرض والطول زي العلبة، والفراغ ثلث دائرة. */}
+      {/* حجم الدائرة (--dot) حسب الشاشة:
+          - موبايل (أقل من 640): دوائر كبيرة بصف واحد بيتحرك بالعرض لحد حواف الشاشة. القياس محسوب
+            عشان تبيّن الدائرة الخامسة مقصوصة، فبيبيّن إنه في كمان. الـ pb عشان ظل الدوائر ما ينقص.
+          - 640 لحد 1023 (تابلت): كلهم بيبيّنوا بصف واحد بدون سكرول.
+          - 1024 وأكبر: الدائرة مربوطة بالعرض والطول زي العلبة. */}
       <div
+        ref={rowRef}
         role="tablist"
         aria-label="تصفّح حسب الاستخدام"
-        className="mt-4 flex flex-wrap justify-between gap-y-3 [--dot:min(42px,12vw)] min-[440px]:justify-start min-[440px]:gap-x-[calc(var(--dot)*0.5)] min-[440px]:[--dot:clamp(42px,7.2vw,64px)] lg:gap-x-[calc(var(--dot)*0.35)] lg:[--dot:clamp(44px,min(5.6vw,7.2vh),70px)]"
+        className="relative -mx-4 flex gap-x-[calc(var(--dot)*0.3)] overflow-x-auto overscroll-x-contain px-4 pt-4 pb-8 -mb-4 [--dot:min(17vw,68px)] [scrollbar-width:none] sm:mx-0 sm:mt-4 sm:mb-0 sm:gap-x-[calc(var(--dot)*0.4)] sm:overflow-visible sm:p-0 sm:[--dot:clamp(64px,9vw,76px)] lg:gap-x-[calc(var(--dot)*0.35)] lg:[--dot:clamp(44px,min(5.6vw,7.2vh),70px)]"
       >
         {areas.map((area, i) => {
           const isActive = area.id === active;
@@ -64,7 +78,7 @@ export default function AreasNav({ shown, active, onSelect }) {
               title={area.label}
               onClick={() => onSelect(area.id)}
               // شكل زجاجي: لون شفاف + تغبيش للي وراه + حافة بيضا + لمعة من فوق
-              className={`relative grid h-[var(--dot)] w-[var(--dot)] cursor-pointer place-items-center overflow-hidden rounded-full border backdrop-blur-md backdrop-saturate-150 ${
+              className={`relative grid h-[var(--dot)] w-[var(--dot)] shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border backdrop-blur-md backdrop-saturate-150 ${
                 isActive
                   ? `border-white/50 text-white ${shown ? "bg-[color-mix(in_srgb,var(--tint-deep)_85%,transparent)]" : "bg-[color-mix(in_srgb,var(--tint-mid)_55%,transparent)]"}`
                   : "border-white/80 bg-white/35 text-[color-mix(in_srgb,var(--tint-deep)_70%,#64748b)] hover:bg-white/60 hover:text-[var(--tint-deep)]"

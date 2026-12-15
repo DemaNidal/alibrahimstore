@@ -24,11 +24,25 @@ npm run build    # نسخة الإنتاج بمجلد dist
 |---|---|
 | `src/components/Header.jsx` | الهيدر وقائمة الموبايل |
 | `src/components/Hero.jsx` | الهيرو «شو بدك تعبّي؟» |
-| `src/components/BackgroundSection.jsx` | سكشن المجالات: الفقاعة، العلبة، الأسهم، وألوان كل مجال |
+| `src/components/BackgroundSection.jsx` | السكشن الثاني، المجالات: الفقاعة، العلبة، الأسهم، وألوان كل مجال |
 | `src/components/AreasNav.jsx` | دوائر «تصفّح حسب الاستخدام» |
+| `src/components/AreaDetails.jsx` | كتابة المجال المختار: العنوان، الوصف، والمميزات |
 | `src/components/BottleStage.jsx` | العلبة وانعكاسها وحركة التبديل بين العلب |
-| `src/data/areas.js` | المجالات: الاسم، الصورة، مكان الانعكاس، والألوان |
-| `src/hooks/useSnapScroll.js` | الانتقال بحركة سكرول وحدة من الهيرو للسكشن |
+| `src/components/ThirdSection.jsx` | السكشن الثالث: المنتجات |
+| `src/components/CategoryFilter.jsx` | أزرار أقسام المنتجات |
+| `src/components/ProductCard.jsx` | كرت المنتج وانعكاسه |
+| `src/components/FourthSection.jsx` | السكشن الرابع: مراحل الطلب وبطاقة عرض السعر |
+| `src/components/OrderSteps.jsx` | المراحل المرقّمة والخطوط المقطّعة بينها |
+| `src/components/QuoteForm.jsx` | فورم طلب عرض السعر، بيفتح واتساب برسالة جاهزة |
+| `src/components/FifthSection.jsx` | السكشن الخامس (لسا فاضي) |
+| `src/components/SectionTitle.jsx` | عنوان سكشن مع أيقونته |
+| `src/components/Reveal.jsx` | ظهور الكروت واحد ورا التاني |
+| `src/data/areas.js` | المجالات: الاسم، الصورة، الكتابة، مكان الانعكاس، والألوان |
+| `src/data/categories.js` | أقسام المنتجات، نفس أرقام المخزن |
+| `src/data/products.js` | المنتجات المعروضة (مؤقتاً، لحد ما ينبنى السيرفر) |
+| `src/data/orderSteps.js` | كلام مراحل الطلب |
+| `src/data/contact.js` | رقم الواتساب والإيميل |
+| `src/hooks/useSnapScroll.js` | الانتقال بين السكاشن بحركة سكرول وحدة |
 | `src/hooks/useInView.js` | بيعرف إذا السكشن ظاهر، عشان حركات الدخول |
 | `src/index.css` | Tailwind، والخط، وكل الحركات (keyframes) |
 

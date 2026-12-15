@@ -44,11 +44,12 @@ export default function BottleStage({ src, alt, reflect = 84, dir }) {
           {/* الانعكاس: نفس الصورة مقلوبة وباهتة، بتبلّش من آخر جزء ظاهر فيها (مكانه بيختلف من صورة لصورة، فبيجي من reflect) */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 h-full opacity-40 blur-[1px]"
+            // الانعكاس أقصر تحت 1024، لأن الكتابة بتيجي تحته
+            className="absolute inset-x-0 h-full opacity-40 blur-[1px] [--fade:18%] lg:[--fade:40%]"
             style={{
               top: `${layer.reflect}%`,
-              maskImage: "linear-gradient(to bottom, black, transparent 40%)",
-              WebkitMaskImage: "linear-gradient(to bottom, black, transparent 40%)",
+              maskImage: "linear-gradient(to bottom, black, transparent var(--fade))",
+              WebkitMaskImage: "linear-gradient(to bottom, black, transparent var(--fade))",
             }}
           >
             <div className="float-slow-reverse h-full">
