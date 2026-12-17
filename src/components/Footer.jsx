@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import ContactButtons from "./ContactButtons.jsx";
 import Logo from "./Logo.jsx";
 import { areas } from "../data/areas.js";
 import { categories } from "../data/categories.js";
@@ -6,8 +7,6 @@ import { address, email, hours, whatsappLabel, whatsappUrl } from "../data/conta
 import { links } from "../data/links.js";
 
 const link = "inline-block py-1 underline-offset-4 hover:underline";
-const round =
-  "grid h-11 w-11 place-items-center rounded-full bg-white/20 transition-colors hover:bg-white hover:text-[#0b3bd1]";
 
 function Column({ title, children, className = "" }) {
   return (
@@ -74,7 +73,7 @@ export default function Footer({ onCategory, onArea }) {
         <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-6 sm:px-8 lg:pt-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
             <div className="col-span-full flex flex-col items-start lg:col-span-1">
-              <Logo light />
+              <Logo />
               <a href={whatsappUrl()} target="_blank" rel="noopener" dir="ltr" className={`mt-6 ${link}`}>
                 {whatsappLabel}
               </a>
@@ -123,20 +122,7 @@ export default function Footer({ onCategory, onArea }) {
 
           <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
             <QuickRequest />
-            <div className="flex gap-2">
-              <a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="واتساب" className={round}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3.5 20.500l1.2-4.300a8.7 8.7 0 1 1 3.2 3.100z" />
-                  <path d="M9 8.200c-.8.8-.8 2 .3 3.7 1.2 1.8 2.7 3 4.3 3.5 1 .3 1.9 0 2.4-.8l-2-1.4-1 .8c-1-.5-1.9-1.3-2.4-2.400l.8-1z" />
-                </svg>
-              </a>
-              <a href={`mailto:${email}`} aria-label="إيميل" className={round}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
-                  <path d="M4 7.500l8 6 8-6" />
-                </svg>
-              </a>
-            </div>
+            <ContactButtons className="flex gap-2" button="h-11 w-11 bg-white/20" />
           </div>
 
           <p className="mt-8 border-t border-white/20 pt-5 text-center text-sm text-white/80">

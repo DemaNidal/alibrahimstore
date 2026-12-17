@@ -3,9 +3,11 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import BackgroundSection from "./components/BackgroundSection.jsx";
 import ThirdSection from "./components/ThirdSection.jsx";
+import AboutSection from "./components/AboutSection.jsx";
 import FourthSection from "./components/FourthSection.jsx";
 import ServicesSection from "./components/ServicesSection.jsx";
 import LocationSection from "./components/LocationSection.jsx";
+import PolicyDialog from "./components/PolicyDialog.jsx";
 import Footer from "./components/Footer.jsx";
 import useSnapScroll from "./hooks/useSnapScroll.js";
 
@@ -24,18 +26,22 @@ function App() {
   const [area, setArea] = useState({ id: "medical", dir: 1 });
   const [category, setCategory] = useState("all");
 
+  const [policyOpen, setPolicyOpen] = useState(false);
+
   return (
     <>
-      <Header />
+      <Header onPolicy={() => setPolicyOpen(true)} />
       <main ref={mainRef}>
         <Hero />
         <BackgroundSection selection={area} onSelectionChange={setArea} />
         <ThirdSection category={category} onCategoryChange={setCategory} onQuote={addToQuote} />
+        <AboutSection />
         <FourthSection details={details} onDetailsChange={setDetails} />
         <ServicesSection />
         <LocationSection />
       </main>
       <Footer onCategory={setCategory} onArea={(id) => setArea({ id, dir: 1 })} />
+      <PolicyDialog open={policyOpen} onClose={() => setPolicyOpen(false)} />
     </>
   );
 }

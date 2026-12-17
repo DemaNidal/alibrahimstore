@@ -25,6 +25,9 @@ npm run build    # نسخة الإنتاج بمجلد dist
 | `src/components/Header.jsx` | الهيدر وقائمة الموبايل |
 | `src/components/Logo.jsx` | الشعار، كتابة بس |
 | `src/components/Hero.jsx` | الهيرو «شو بدك تعبّي؟» |
+| `src/components/FillingLine.jsx` | خط التعبئة بالهيرو (الرسم بـ `src/lib/fillingScene.js`) |
+| `src/components/ContactButtons.jsx` | زرّين الواتساب والإيميل (الهيدر والهيرو والفوتر) |
+| `src/components/PolicyDialog.jsx` | نافذة «سياستنا» (البنود بـ `src/data/policy.js`) |
 | `src/components/BackgroundSection.jsx` | السكشن الثاني، المجالات: الفقاعة، العلبة، الأسهم، وألوان كل مجال |
 | `src/components/AreasNav.jsx` | دوائر «تصفّح حسب الاستخدام» |
 | `src/components/AreaDetails.jsx` | كتابة المجال المختار: العنوان، الوصف، والمميزات |
@@ -32,6 +35,7 @@ npm run build    # نسخة الإنتاج بمجلد dist
 | `src/components/ThirdSection.jsx` | السكشن الثالث: المنتجات |
 | `src/components/CategoryFilter.jsx` | أزرار أقسام المنتجات |
 | `src/components/ProductCard.jsx` | كرت المنتج وانعكاسه |
+| `src/components/AboutSection.jsx` | عن الشركة: العنوان، العبوة المايلة، وكروت الأرقام |
 | `src/components/FourthSection.jsx` | السكشن الرابع: مراحل الطلب وبطاقة عرض السعر |
 | `src/components/OrderSteps.jsx` | المراحل المرقّمة والخطوط المقطّعة بينها |
 | `src/components/QuoteForm.jsx` | فورم طلب عرض السعر، بيفتح واتساب برسالة جاهزة |
@@ -45,6 +49,7 @@ npm run build    # نسخة الإنتاج بمجلد dist
 | `src/data/products.js` | المنتجات المعروضة (مؤقتاً، لحد ما ينبنى السيرفر) |
 | `src/data/orderSteps.js` | كلام مراحل الطلب |
 | `src/data/contact.js` | رقم الواتساب، الإيميل، العنوان، الدوام، ومكان الخريطة |
+| `src/data/stats.js` | أرقام الشركة |
 | `src/data/services.js` | الخدمات: الاسم، الوصف، والأيقونة |
 | `src/data/links.js` | روابط الهيدر والفوتر |
 | `src/hooks/useSnapScroll.js` | الانتقال بين السكاشن بحركة سكرول وحدة |
